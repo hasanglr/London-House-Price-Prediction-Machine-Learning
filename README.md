@@ -8,10 +8,16 @@ In 2020, the median sale prices in Bromley and Tower Hamlets were just **£3,450
 
 ## Why the figures don’t divide neatly
 
-The median sale price and the median floor area can come from two different homes. To get a price per square metre, I divided the price of each home by its own floor area first, then took the median in each borough. By that measure, Tower Hamlets was **39% more expensive** than Bromley.
+The median sale price and the median floor area can come from two different homes. I divided the price of each home by its own floor area first, then took the median in each borough. By that measure, Tower Hamlets was **39% more expensive** than Bromley.
 
-The map uses 50,434 sales after cleaning and before adding public transport access and deprivation data for the prediction models. Each borough has a different mix of flats and houses, so the comparison can’t tell us how much the same property would cost in both places.
+There’s a limit to the comparison. Each borough has a different mix of flats and houses. What would the same home cost on the other side of London?
 
-The UCL team of Bin Chi, Adam Dennett, Thomas Oléron-Evans and Robin Morphet matched HM Land Registry sales to domestic energy performance certificates.
+## Putting a price on a home
+
+The notebook asks how accurately you can predict a sale price from the property and its surroundings. I used **GeoPandas** to match homes to local deprivation scores and public transport access levels.
+
+I set aside 30% of the records to test three models in **scikit-learn**. Linear regression gave me a starting point. A k-nearest neighbours model looked for similar properties, while a random forest allowed characteristics such as floor area and location to interact. I used mean squared error and R² to compare how well they predicted prices in the test set.
+
+The map uses 50,434 cleaned sales, before the extra geographic joins. Bin Chi, Adam Dennett, Thomas Oléron-Evans and Robin Morphet at UCL matched HM Land Registry sales to domestic energy performance certificates.
 
 Contains National Statistics data © Crown copyright and database right 2012. Contains Ordnance Survey data © Crown copyright and database right 2012.
